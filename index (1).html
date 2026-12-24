@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Milo's TOEIC Vocab Files</title>
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --surface: #ffffff;
+    --surface-alt: #ebe6da;
+    --primary: #2d4a3e;
+    --primary-light: #3f6656;
+    --accent: #b58d5a;
+    --text: #222624;
+    --text-muted: #5c635f;
+    --border: #d8d1c2;
+    --danger: #b0413e;
+    --warn: #c4842d;
+    --good: #2d6a4f;
+    --easy: #266078;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(34, 38, 36, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 56px;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.3px; }
+  .brand p { font-size: 0.78rem; opacity: 0.85; }
+  .date-badge {
+    background: rgba(255,255,255,0.16);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    min-height: 40px;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .save-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background: #e6f2ec;
+    color: #1f4d3a;
+    border: 1px solid #c3dfd0;
+  }
+  .save-banner.warn {
+    background: #fdf0ec;
+    color: #8c2d2a;
+    border-color: #f0c2be;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-item {
+    background: var(--surface-alt);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat-val { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+  .stat-lbl { font-size: 0.75rem; color: var(--text-muted); }
+  .chart-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 6px;
+    height: 92px;
+    padding-top: 12px;
+  }
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .bar-count { font-size: 0.72rem; font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+  .bar-fill {
+    width: 100%;
+    max-width: 34px;
+    background: var(--primary-light);
+    border-radius: 6px 6px 2px 2px;
+    min-height: 4px;
+    transition: height 0.2s ease;
+  }
+  .bar-label { font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; }
+  .sim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 42px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-sm { padding: 6px 10px; font-size: 0.8rem; min-height: 36px; }
+
+  /* Queue Mode Toggle Bar */
+  .queue-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    min-height: 38px;
+  }
+  .toggle-pill.active {
+    background: #e6f2ec;
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Swipeable Carousel */
+  .carousel-hint-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    gap: 8px;
+  }
+  .carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding: 4px 2px 12px;
+    scrollbar-width: none;
+  }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .slide-card {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 20px;
+    min-height: 255px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    position: relative;
+  }
+  .fc-top-bar {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .pill-mastered { background: #d8f0e1; color: #1b4332; }
+  .pill-learning { background: #e3ecf5; color: #204a6b; }
+  .pill-due { background: #f8e5d0; color: #8c4f13; }
+  .pill-new { background: #ede9fe; color: #4c1d95; }
+  .fc-word { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 14px 0 4px; }
+  .fc-pos { font-size: 0.9rem; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+  .fc-meaning { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+  .fc-example { font-size: 0.95rem; color: var(--text); margin-bottom: 4px; }
+  .fc-example-zh { font-size: 0.85rem; color: var(--text-muted); }
+  .fc-hint { font-size: 0.82rem; color: var(--text-muted); margin-top: 14px; }
+  .empty-queue-box {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .carousel-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .rate-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .rate-btn {
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 6px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .rate-btn:active { transform: scale(0.96); }
+  .rate-btn span { font-size: 0.7rem; font-weight: 400; opacity: 0.92; margin-top: 2px; }
+  .rate-again { background: var(--danger); }
+  .rate-hard { background: var(--warn); }
+  .rate-good { background: var(--good); }
+  .rate-easy { background: var(--easy); }
+
+  /* Free Browse */
+  .browse-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 560px) {
+    .browse-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .browse-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 2px 8px rgba(34, 38, 36, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .bc-word { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+  .bc-pos { font-size: 0.82rem; color: var(--accent); font-weight: 600; }
+  .bc-meaning { font-size: 0.98rem; font-weight: 700; color: var(--text); }
+  .bc-ex { font-size: 0.86rem; color: var(--text); }
+  .bc-ex-zh { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* Story Mode */
+  .story-text { font-size: 1rem; line-height: 1.95; color: var(--text); white-space: pre-line; }
+  .story-text .hl {
+    background: #e3ece7;
+    color: var(--primary);
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 6px;
+    border-bottom: 2px solid var(--accent);
+    cursor: pointer;
+    display: inline-block;
+  }
+  .story-off .hl { background: transparent; color: inherit; font-weight: inherit; padding: 0; border: none; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 26, 23, 0.55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 380px;
+    padding: 28px 22px 22px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    text-align: center;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-word { font-size: 1.9rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .modal-pos { font-size: 0.9rem; color: var(--accent); font-weight: 700; margin: 4px 0 12px; }
+  .modal-meaning { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .modal-example { font-size: 0.95rem; color: var(--text); margin-bottom: 4px; }
+  .modal-example-zh { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: center; gap: 10px; }
+
+  /* Lists */
+  .word-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .word-row:last-child { border-bottom: none; }
+  .wr-main { flex: 1; min-width: 0; }
+  .wr-title { font-size: 1rem; font-weight: 700; color: var(--primary); }
+  .wr-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* Quiz */
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.95rem;
+    cursor: pointer;
+    min-height: 46px;
+  }
+  .quiz-opt.correct { background: #d8f0e1; border-color: var(--good); color: #1b4332; font-weight: 700; }
+  .quiz-opt.wrong { background: #f8d7da; border-color: var(--danger); color: #721c24; }
+  .filter-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+  select, textarea {
+    font-family: inherit;
+    font-size: 0.88rem;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  textarea { width: 100%; min-height: 110px; margin-top: 8px; font-family: monospace; font-size: 0.8rem; }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 120;
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Milo's TOEIC Vocab Files</h1>
+      <p>修復版 v7 · 今日到期佇列 · 新增 Day 3 (共 61 字)</p>
+    </div>
+    <div class="date-badge" id="headerDate">--</div>
+  </div>
+</header>
+
+<main>
+  <div class="save-banner" id="saveBanner">
+    <span id="saveStatusText">正在檢查瀏覽器自動存檔…</span>
+    <span id="saveTimeText"></span>
+  </div>
+
+  <div class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" data-tab="study">單字卡 (SM-2)</button>
+    <button class="tab-btn" data-tab="browse">自由瀏覽卡</button>
+    <button class="tab-btn" data-tab="quiz">隨機測驗</button>
+    <button class="tab-btn" data-tab="story">英文劇情記憶</button>
+    <button class="tab-btn" data-tab="list">單字總覽 / 排程</button>
+    <button class="tab-btn" data-tab="data">備份 / 還原 JSON</button>
+  </div>
+
+  <!-- SM-2 Swipeable Study Tab -->
+  <section id="tab-study" class="panel active">
+    <div class="card-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="font-size:0.92rem;">個人遺忘曲線儀表板</strong>
+        <span class="pill" id="simBadge">實際日期</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-val" id="statDue">0</div>
+          <div class="stat-lbl">今日到期</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statMastered">0</div>
+          <div class="stat-lbl">已掌握</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statTotal">61</div>
+          <div class="stat-lbl">總單字數</div>
+        </div>
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;">未來 7 天到期分布（按四顆按鈕都會立刻往後排）</div>
+      <div class="chart-row" id="chart7Days"></div>
+      <div class="sim-controls">
+        <button class="btn btn-sm btn-accent" id="btnSimNextDay">+1 天模擬</button>
+        <button class="btn btn-sm" id="btnSimReset">回到今天</button>
+        <select id="dayFilter" style="margin-left:auto;">
+          <option value="all">全部 (Day 1 + Day 2 + Day 3)</option>
+          <option value="1">Day 1 招募與職場 (20字)</option>
+          <option value="2">Day 2 會議差旅報帳 (21字)</option>
+          <option value="3">Day 3 採購合約與物流 (20字)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="queue-bar">
+      <button class="toggle-pill active" id="btnQueueMode">🎯 今日到期優先（自動移出已評分）</button>
+      <span id="slideCounter" style="font-size:0.84rem;font-weight:700;color:var(--primary);">1 / 61</span>
+    </div>
+
+    <div id="carouselContainer">
+      <div class="carousel-track" id="carouselTrack"></div>
+    </div>
+    <div id="emptyQueueBox" class="empty-queue-box" style="display:none;">
+      <div style="font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:6px;">🎉 今日到期單字已全部複習完成！</div>
+      <p style="font-size:0.85rem;margin-bottom:14px;">你可以按上方「+1 天模擬」預覽明天的複習單字，或切換成顯示全部單字自由複習。</p>
+      <button class="btn btn-primary btn-sm" id="btnShowAllFallback">改看全部單字</button>
+    </div>
+
+    <div class="carousel-nav" id="carouselNav">
+      <button class="btn btn-sm" id="btnPrevCard">← 上一張</button>
+      <button class="btn btn-sm" id="btnToggleReveal">翻面看中文</button>
+      <button class="btn btn-sm" id="btnNextCard">下一張 →</button>
+    </div>
+
+    <div class="rate-grid" id="rateGrid">
+      <button class="rate-btn rate-again" data-rate="again">再一次<span>1天後</span></button>
+      <button class="rate-btn rate-hard" data-rate="hard">模糊<span>2天後</span></button>
+      <button class="rate-btn rate-good" data-rate="good">掌握<span>3天/6天+</span></button>
+      <button class="rate-btn rate-easy" data-rate="easy">秒答<span>5天/10天+</span></button>
+    </div>
+    <div id="currentMetaText" style="text-align:center;font-size:0.8rem;color:var(--text-muted);">
+      點選熟練度後會自動儲存並移到下一張到期單字
+    </div>
+  </section>
+
+  <!-- Free Browse Cards Tab -->
+  <section id="tab-browse" class="panel">
+    <div class="card-box">
+      <div class="filter-bar" style="margin-bottom:0;">
+        <strong>自由瀏覽單字卡（全部展開）</strong>
+        <select id="browseDayFilter" style="margin-left:auto;">
+          <option value="all">全部 (61字)</option>
+          <option value="1">Day 1 (20字)</option>
+          <option value="2">Day 2 (21字)</option>
+          <option value="3">Day 3 (20字)</option>
+        </select>
+      </div>
+    </div>
+    <div class="browse-grid" id="browseGrid"></div>
+  </section>
+
+  <!-- Quiz Tab -->
+  <section id="tab-quiz" class="panel">
+    <div class="card-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong>隨機測驗（答題同步更新排程）</strong>
+        <button class="btn btn-sm" id="btnNewQuiz">換一題</button>
+      </div>
+      <div id="quizArea"></div>
+    </div>
+  </section>
+
+  <!-- English Story Mode Tab -->
+  <section id="tab-story" class="panel">
+    <div class="card-box">
+      <div class="filter-bar">
+        <button class="btn btn-sm btn-primary" data-story="1" id="storyBtn1">Day 1 Story</button>
+        <button class="btn btn-sm" data-story="2" id="storyBtn2">Day 2 Story</button>
+        <button class="btn btn-sm" data-story="3" id="storyBtn3">Day 3 Story</button>
+        <button class="btn btn-sm" id="toggleHighlight" style="margin-left:auto;">標示單字：開</button>
+      </div>
+      <h3 id="storyTitle" style="color:var(--primary);margin-bottom:6px;">Day 1: The Rookie's Interview Day</h3>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">點擊故事中的標示單字，彈出中文與例句。</p>
+      <div class="story-text" id="storyBody"></div>
+    </div>
+  </section>
+
+  <!-- Word List / Status Tab -->
+  <section id="tab-list" class="panel">
+    <div class="card-box">
+      <div class="filter-bar">
+        <select id="listFilter">
+          <option value="all">全部單字</option>
+          <option value="scheduled">已安排下次複習</option>
+          <option value="due">今日到期</option>
+          <option value="mastered">已掌握</option>
+          <option value="unmastered">未掌握</option>
+          <option value="1">Day 1</option>
+          <option value="2">Day 2</option>
+          <option value="3">Day 3</option>
+        </select>
+        <span style="font-size:0.8rem;color:var(--text-muted);" id="listCount"></span>
+      </div>
+      <div id="wordListContainer"></div>
+    </div>
+  </section>
+
+  <!-- Data Import / Export Tab -->
+  <section id="tab-data" class="panel">
+    <div class="card-box">
+      <h3 style="margin-bottom:8px;color:var(--primary);">備份 / 還原進度 JSON</h3>
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">
+        只要不是無痕視窗，進度會自動存在這個網址的瀏覽器裡。覆蓋更新 v7 時會自動保留舊版 v6/v1 的所有紀錄。
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <button class="btn btn-primary" id="btnExport">下載 JSON 備份</button>
+        <button class="btn" id="btnCopyJson">複製 JSON</button>
+        <button class="btn btn-accent" id="btnImportText">合併匯入下方 JSON</button>
+        <button class="btn" id="btnResetAll" style="color:var(--danger);border-color:#e6b8b6;">全部重設歸零</button>
+      </div>
+      <textarea id="jsonBox" placeholder='貼上 {"progress": {...}} JSON 後按「合併匯入下方 JSON」'></textarea>
+    </div>
+  </section>
+</main>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="wordModal">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="關閉">×</button>
+    <div style="margin-bottom:6px;"><span class="pill" id="modalDay">Day 1</span></div>
+    <div class="modal-word" id="modalWord">word</div>
+    <div class="modal-pos" id="modalPos">n.</div>
+    <div class="modal-meaning" id="modalMeaning">意思</div>
+    <div class="modal-example" id="modalExample">Example sentence.</div>
+    <div class="modal-example-zh" id="modalExampleZh">中文例句。</div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="modalSpeak">發音</button>
+      <button class="btn" id="modalDone">關閉</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "milo_toeic_vocab_v6";
+const LEGACY_KEYS = ["milo_toeic_vocab_v1"];
+
+const VOCAB_DATA = [
+  // Day 1 (20 words)
+  { day: 1, word: "applicant", pos: "n.", meaning: "申請人、應徵者", example: "Each applicant must submit a portfolio.", exampleZh: "每位應徵者都必須提交作品集。" },
+  { day: 1, word: "apply", pos: "v.", meaning: "申請、應徵", example: "You can apply for the position online.", exampleZh: "你可以線上應徵這個職位。" },
+  { day: 1, word: "resume", pos: "n.", meaning: "履歷表", example: "Please attach your updated resume.", exampleZh: "請附上你更新過的履歷表。" },
+  { day: 1, word: "interview", pos: "n./v.", meaning: "面試", example: "Her interview is scheduled for Friday.", exampleZh: "她的面試排在星期五。" },
+  { day: 1, word: "hire", pos: "v.", meaning: "僱用、聘請", example: "We plan to hire two engineers this month.", exampleZh: "我們計畫這個月聘請兩位工程師。" },
+  { day: 1, word: "position", pos: "n.", meaning: "職位", example: "He applied for the marketing position.", exampleZh: "他應徵了行銷職位。" },
+  { day: 1, word: "experience", pos: "n.", meaning: "經驗、經歷", example: "Prior experience in sales is preferred.", exampleZh: "具備銷售經驗者優先。" },
+  { day: 1, word: "qualified", pos: "adj.", meaning: "合格的、有資格的", example: "Only qualified candidates will be contacted.", exampleZh: "只會聯繫符合資格的候選人。" },
+  { day: 1, word: "schedule", pos: "n./v.", meaning: "時程表；安排", example: "Let me check my schedule for tomorrow.", exampleZh: "讓我查看明天的行程。" },
+  { day: 1, word: "meeting", pos: "n.", meaning: "會議", example: "The morning meeting starts at nine.", exampleZh: "早上的會議九點開始。" },
+  { day: 1, word: "attend", pos: "v.", meaning: "出席、參加", example: "All staff must attend the safety briefing.", exampleZh: "所有員工都必須參加安全簡報。" },
+  { day: 1, word: "available", pos: "adj.", meaning: "有空的；可取得的", example: "Are you available for a quick call?", exampleZh: "你現在有空講一下電話嗎？" },
+  { day: 1, word: "confirm", pos: "v.", meaning: "確認、證實", example: "Please confirm your attendance by email.", exampleZh: "請用電子郵件確認你是否出席。" },
+  { day: 1, word: "deadline", pos: "n.", meaning: "截止日期", example: "The deadline for the report is Thursday.", exampleZh: "這份報告的截止日期是星期四。" },
+  { day: 1, word: "submit", pos: "v.", meaning: "提交、呈遞", example: "Submit your forms to HR before noon.", exampleZh: "中午前把表格提交給人資部。" },
+  { day: 1, word: "provide", pos: "v.", meaning: "提供、供給", example: "We provide free training for new hires.", exampleZh: "我們為新進員工提供免費培訓。" },
+  { day: 1, word: "include", pos: "v.", meaning: "包含、包括", example: "The package will include health benefits.", exampleZh: "這個方案會包含健康福利。" },
+  { day: 1, word: "require", pos: "v.", meaning: "要求、需要", example: "This role will require strong teamwork.", exampleZh: "這個角色需要很強的團隊合作能力。" },
+  { day: 1, word: "notify", pos: "v.", meaning: "通知、告知", example: "We will notify you of the final result.", exampleZh: "我們會通知你最終結果。" },
+  { day: 1, word: "complete", pos: "v./adj.", meaning: "完成；完整的", example: "Please complete the survey online.", exampleZh: "請在線上完成問卷。" },
+  // Day 2 (21 words)
+  { day: 2, word: "conference", pos: "n.", meaning: "研討會、大型會議", example: "They flew to Taipei for a tech conference.", exampleZh: "他們飛往台北參加科技研討會。" },
+  { day: 2, word: "agenda", pos: "n.", meaning: "議程", example: "I attached the agenda for today's talk.", exampleZh: "我附上了今天會議的議程。" },
+  { day: 2, word: "postpone", pos: "v.", meaning: "延後、延期", example: "We had to postpone the launch until May.", exampleZh: "我們不得不把發表會延到五月。" },
+  { day: 2, word: "reschedule", pos: "v.", meaning: "重新安排時間", example: "Can we reschedule our call to Monday?", exampleZh: "我們可以把通話改期到星期一嗎？" },
+  { day: 2, word: "cancel", pos: "v.", meaning: "取消", example: "The flight was canceled due to fog.", exampleZh: "航班因起霧而取消。" },
+  { day: 2, word: "arrange", pos: "v.", meaning: "安排、籌備", example: "She will arrange the hotel booking.", exampleZh: "她會安排飯店訂房。" },
+  { day: 2, word: "presentation", pos: "n.", meaning: "簡報、發表", example: "His presentation lasted twenty minutes.", exampleZh: "他的簡報進行了二十分鐘。" },
+  { day: 2, word: "discuss", pos: "v.", meaning: "討論", example: "Let's discuss the new budget together.", exampleZh: "我們一起討論新預算吧。" },
+  { day: 2, word: "colleague", pos: "n.", meaning: "同事", example: "My colleague helped fix the spreadsheet.", exampleZh: "我的同事幫忙修好了試算表。" },
+  { day: 2, word: "announcement", pos: "n.", meaning: "公告、宣布", example: "The CEO made an important announcement.", exampleZh: "執行長發布了一項重要公告。" },
+  { day: 2, word: "flight", pos: "n.", meaning: "航班", example: "Our morning flight leaves at seven.", exampleZh: "我們早上的航班七點起飛。" },
+  { day: 2, word: "itinerary", pos: "n.", meaning: "行程表", example: "Check the itinerary for gate numbers.", exampleZh: "查看行程表確認登機門號碼。" },
+  { day: 2, word: "accommodation", pos: "n.", meaning: "住宿", example: "The company covers your accommodation.", exampleZh: "公司會負擔你的住宿費用。" },
+  { day: 2, word: "reservation", pos: "n.", meaning: "預約、訂位", example: "I made a reservation under my name.", exampleZh: "我用我的名字訂位了。" },
+  { day: 2, word: "departure", pos: "n.", meaning: "出發、起飛", example: "Arrive two hours before departure.", exampleZh: "請在出發前兩小時抵達。" },
+  { day: 2, word: "arrival", pos: "n.", meaning: "抵達、到達", example: "Text me upon your arrival in Tokyo.", exampleZh: "抵達東京後傳訊息給我。" },
+  { day: 2, word: "delay", pos: "n./v.", meaning: "延誤、耽擱", example: "Heavy rain caused a short delay.", exampleZh: "大雨造成了短暫的延誤。" },
+  { day: 2, word: "budget", pos: "n.", meaning: "預算", example: "Stay within the approved travel budget.", exampleZh: "請控制在核准的差旅預算內。" },
+  { day: 2, word: "receipt", pos: "n.", meaning: "收據", example: "Keep every receipt for your expenses.", exampleZh: "保留每一張支出的收據。" },
+  { day: 2, word: "reimbursement", pos: "n.", meaning: "報銷、補償", example: "Submit claims for reimbursement next week.", exampleZh: "下週提交報銷申請。" },
+  { day: 2, word: "refund", pos: "n./v.", meaning: "退款", example: "The airline offered a full refund.", exampleZh: "航空公司提供了全額退款。" },
+  // Day 3 (20 words: Procurement, Contracts & Shipping)
+  { day: 3, word: "purchase", pos: "v./n.", meaning: "購買、採購", example: "We need to purchase ten new monitors.", exampleZh: "我們需要採購十台新螢幕。" },
+  { day: 3, word: "order", pos: "n./v.", meaning: "訂單；訂購", example: "Your online order has been confirmed.", exampleZh: "你的線上訂單已經確認。" },
+  { day: 3, word: "invoice", pos: "n.", meaning: "發票、請款單", example: "Please send the invoice to accounting.", exampleZh: "請把請款單寄給會計部門。" },
+  { day: 3, word: "estimate", pos: "n./v.", meaning: "估價單；預估", example: "The vendor gave us a rough estimate.", exampleZh: "廠商給了我們一份初步估價。" },
+  { day: 3, word: "quote", pos: "n./v.", meaning: "報價單；報價", example: "We requested a quote from three suppliers.", exampleZh: "我們向三家供應商索取報價。" },
+  { day: 3, word: "supplier", pos: "n.", meaning: "供應商", example: "Our main supplier is based in Taichung.", exampleZh: "我們的主要供應商位於台中。" },
+  { day: 3, word: "vendor", pos: "n.", meaning: "廠商、攤商", example: "Choose a reliable vendor for the event.", exampleZh: "為這次活動挑選可靠的廠商。" },
+  { day: 3, word: "contract", pos: "n.", meaning: "合約", example: "Both parties signed the contract yesterday.", exampleZh: "雙方昨天簽署了這份合約。" },
+  { day: 3, word: "agreement", pos: "n.", meaning: "協議、同意", example: "We reached a fair agreement on price.", exampleZh: "我們在價格上達成了公平的協議。" },
+  { day: 3, word: "renew", pos: "v.", meaning: "續約、更新", example: "They decided to renew the lease for a year.", exampleZh: "他們決定將租約續簽一年。" },
+  { day: 3, word: "negotiate", pos: "v.", meaning: "協商、談判", example: "We hope to negotiate a better discount.", exampleZh: "我們希望能談到更好的折扣。" },
+  { day: 3, word: "discount", pos: "n.", meaning: "折扣", example: "Bulk orders qualify for a ten percent discount.", exampleZh: "大宗訂單可享九折優惠。" },
+  { day: 3, word: "inventory", pos: "n.", meaning: "庫存", example: "Staff are checking the warehouse inventory.", exampleZh: "員工正在盤點倉庫庫存。" },
+  { day: 3, word: "stock", pos: "n.", meaning: "存貨、現貨", example: "That laptop model is currently out of stock.", exampleZh: "那款筆電型號目前缺貨。" },
+  { day: 3, word: "shipment", pos: "n.", meaning: "出貨、貨運", example: "The morning shipment arrived on schedule.", exampleZh: "早上的貨物準時送達。" },
+  { day: 3, word: "delivery", pos: "n.", meaning: "配送、交貨", example: "Free delivery is offered for orders over $500.", exampleZh: "滿五百元享免運配送。" },
+  { day: 3, word: "warehouse", pos: "n.", meaning: "倉庫", example: "Store extra boxes in the back warehouse.", exampleZh: "把多餘的箱子放在後面的倉庫。" },
+  { day: 3, word: "defective", pos: "adj.", meaning: "有瑕疵的", example: "Please return any defective products right away.", exampleZh: "請立即退回任何有瑕疵的產品。" },
+  { day: 3, word: "warranty", pos: "n.", meaning: "保固", example: "This device comes with a two-year warranty.", exampleZh: "這台裝置附有兩年保固。" },
+  { day: 3, word: "replace", pos: "v.", meaning: "更換、取代", example: "The store will replace the broken screen.", exampleZh: "店家會更換破裂的螢幕。" }
+];
+
+const VOCAB_MAP = Object.fromEntries(VOCAB_DATA.map(v => [v.word.toLowerCase(), v]));
+
+const STORIES = {
+  1: {
+    title: "Day 1: The Rookie's Interview Day",
+    text: `On Monday morning, as an eager <span class="hl" data-word="applicant">applicant</span>, you decided to <span class="hl" data-word="apply">apply</span> for your dream <span class="hl" data-word="position">position</span>. Before the <span class="hl" data-word="deadline">deadline</span>, you carefully checked and chose to <span class="hl" data-word="submit">submit</span> your updated <span class="hl" data-word="resume">resume</span>, highlighting your past <span class="hl" data-word="experience">experience</span> to prove you are <span class="hl" data-word="qualified">qualified</span> for what the company will <span class="hl" data-word="require">require</span>.
+
+Soon, HR sent an email to <span class="hl" data-word="notify">notify</span> you about a Friday <span class="hl" data-word="interview">interview</span>. They asked if you were <span class="hl" data-word="available">available</span> and told you to <span class="hl" data-word="confirm">confirm</span> your <span class="hl" data-word="schedule">schedule</span> right away. The message also mentioned that if they decide to <span class="hl" data-word="hire">hire</span> you, they will <span class="hl" data-word="provide">provide</span> full training, which will <span class="hl" data-word="include">include</span> an orientation <span class="hl" data-word="meeting">meeting</span> that every new member must <span class="hl" data-word="attend">attend</span> once you <span class="hl" data-word="complete">complete</span> the online survey.`
+  },
+  2: {
+    title: "Day 2: Business Trip Conference Chaos",
+    text: `You and your <span class="hl" data-word="colleague">colleague</span> were getting ready for an international <span class="hl" data-word="conference">conference</span>. The day before, your manager posted an <span class="hl" data-word="announcement">announcement</span> sharing the latest <span class="hl" data-word="agenda">agenda</span> and confirming the time for your <span class="hl" data-word="presentation">presentation</span>, reminding everyone to <span class="hl" data-word="discuss">discuss</span> next year's <span class="hl" data-word="budget">budget</span>.
+
+You had already asked the admin team to <span class="hl" data-word="arrange">arrange</span> your <span class="hl" data-word="accommodation">accommodation</span> and hotel <span class="hl" data-word="reservation">reservation</span>, and you saved the full <span class="hl" data-word="itinerary">itinerary</span> on your phone. Suddenly, on the morning of your <span class="hl" data-word="departure">departure</span>, the <span class="hl" data-word="flight">flight</span> suffered a severe <span class="hl" data-word="delay">delay</span> due to bad weather—and the airline eventually had to <span class="hl" data-word="cancel">cancel</span> it!
+
+You immediately called for a full <span class="hl" data-word="refund">refund</span> and contacted the organizers to either <span class="hl" data-word="postpone">postpone</span> or <span class="hl" data-word="reschedule">reschedule</span> your session. After finally making your <span class="hl" data-word="arrival">arrival</span> late that night, your colleague smiled and reminded you, "Keep every single <span class="hl" data-word="receipt">receipt</span> so you can apply for <span class="hl" data-word="reimbursement">reimbursement</span> when we get back!"`
+  },
+  3: {
+    title: "Day 3: Office Equipment Upgrade",
+    text: `Your department planned to <span class="hl" data-word="purchase">purchase</span> new equipment, so your boss asked you to contact a <span class="hl" data-word="supplier">supplier</span> and a local <span class="hl" data-word="vendor">vendor</span> for an <span class="hl" data-word="estimate">estimate</span> and an official <span class="hl" data-word="quote">quote</span>. You tried to <span class="hl" data-word="negotiate">negotiate</span> a bulk <span class="hl" data-word="discount">discount</span> before finalizing the <span class="hl" data-word="agreement">agreement</span> and signing the <span class="hl" data-word="contract">contract</span>.
+
+After placing the <span class="hl" data-word="order">order</span>, you received the <span class="hl" data-word="invoice">invoice</span> by email. Meanwhile, the <span class="hl" data-word="warehouse">warehouse</span> team checked the <span class="hl" data-word="inventory">inventory</span> to make sure nothing was out of <span class="hl" data-word="stock">stock</span>. When the <span class="hl" data-word="shipment">shipment</span> finally completed <span class="hl" data-word="delivery">delivery</span>, you found one <span class="hl" data-word="defective">defective</span> monitor! Thankfully, it was covered by a two-year <span class="hl" data-word="warranty">warranty</span>, so the company promised to <span class="hl" data-word="replace">replace</span> it right away—making it easy to decide to <span class="hl" data-word="renew">renew</span> with them next year.`
+  }
+};
+
+// Local timezone YYYY-MM-DD (fixes UTC off-by-one bug in Taiwan UTC+8!)
+function formatLocalDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+const BASE_TODAY = formatLocalDate(new Date());
+let simOffsetDays = 0;
+
+function getTodayStr() {
+  const parts = BASE_TODAY.split("-").map(Number);
+  const d = new Date(parts[0], parts[1] - 1, parts[2]);
+  d.setDate(d.getDate() + simOffsetDays);
+  return formatLocalDate(d);
+}
+
+function addDays(dateStr, days) {
+  const parts = String(dateStr).split("-").map(Number);
+  const d = new Date(parts[0], parts[1] - 1, parts[2]);
+  d.setDate(d.getDate() + days);
+  return formatLocalDate(d);
+}
+
+function defaultCardState(dateStr) {
+  return {
+    ease: 2.5,
+    interval: 0,
+    streak: 0,
+    lapses: 0,
+    lastReviewed: null,
+    lastRating: null,
+    dueDate: dateStr,
+    status: "new" // new | learning | mastered
+  };
+}
+
+let progress = {};
+let deckList = [];
+let currentIndex = 0;
+let revealedSet = new Set();
+let currentQuiz = null;
+let highlightOn = true;
+let activeStory = 1;
+let currentModalWord = null;
+let scrollTicking = false;
+let storageAvailable = true;
+let queueOnlyDue = true; // NEW: Default to Due Queue Mode
+
+function updateSaveBanner(ok, msg) {
+  const banner = document.getElementById("saveBanner");
+  const text = document.getElementById("saveStatusText");
+  const timeEl = document.getElementById("saveTimeText");
+  banner.classList.toggle("warn", !ok);
+  text.textContent = msg;
+  const now = new Date();
+  timeEl.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+}
+
+function testStorage() {
+  try {
+    const k = "__milo_test__";
+    localStorage.setItem(k, "1");
+    const ok = localStorage.getItem(k) === "1";
+    localStorage.removeItem(k);
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+function loadState() {
+  storageAvailable = testStorage();
+  progress = {};
+
+  if (storageAvailable) {
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      for (const lk of LEGACY_KEYS) {
+        const lraw = localStorage.getItem(lk);
+        if (lraw) { raw = lraw; break; }
+      }
+    }
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        progress = parsed && parsed.progress ? parsed.progress : (parsed || {});
+      } catch (e) {
+        progress = {};
+      }
+    }
+  }
+
+  const today = getTodayStr();
+  let migrated = 0;
+  VOCAB_DATA.forEach(item => {
+    const cur = progress[item.word];
+    if (!cur || typeof cur !== "object") {
+      progress[item.word] = defaultCardState(today);
+    } else {
+      progress[item.word] = {
+        ease: typeof cur.ease === "number" ? cur.ease : 2.5,
+        interval: typeof cur.interval === "number" ? cur.interval : 0,
+        streak: typeof cur.streak === "number" ? cur.streak : 0,
+        lapses: typeof cur.lapses === "number" ? cur.lapses : 0,
+        lastReviewed: cur.lastReviewed || null,
+        lastRating: cur.lastRating || null,
+        dueDate: typeof cur.dueDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(cur.dueDate) ? cur.dueDate : today,
+        status: cur.status === "mastered" ? "mastered" : (cur.lastReviewed ? "learning" : "new")
+      };
+      if (cur.lastReviewed) migrated++;
+    }
+  });
+
+  if (storageAvailable) {
+    saveState(false);
+    updateSaveBanner(true, migrated > 0 ? `自動存檔正常（已載入 ${migrated} 筆學習紀錄）` : "自動存檔正常（目前尚無評分紀錄）");
+  } else {
+    updateSaveBanner(false, "瀏覽器封鎖自動存檔！請改用一般視窗或手動下載 JSON 備份");
+  }
+}
+
+function saveState(showTime = true) {
+  if (!storageAvailable) {
+    updateSaveBanner(false, "瀏覽器封鎖自動存檔，重整會遺失，請記得下載 JSON 備份");
+    return false;
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 7, updatedAt: new Date().toISOString(), progress }));
+    if (showTime) {
+      const reviewedCount = Object.values(progress).filter(v => v && v.lastReviewed).length;
+      updateSaveBanner(true, `已自動存檔（累計已評分 ${reviewedCount} / ${VOCAB_DATA.length} 字）`);
+    }
+    return true;
+  } catch (e) {
+    storageAvailable = false;
+    updateSaveBanner(false, "寫入 LocalStorage 失敗（可能空間已滿或權限受限）");
+    return false;
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2100);
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function openWordModal(word) {
+  const item = VOCAB_MAP[String(word).toLowerCase()];
+  if (!item) return;
+  currentModalWord = item.word;
+  document.getElementById("modalDay").textContent = `Day ${item.day}`;
+  document.getElementById("modalWord").textContent = item.word;
+  document.getElementById("modalPos").textContent = item.pos;
+  document.getElementById("modalMeaning").textContent = item.meaning;
+  document.getElementById("modalExample").textContent = item.example;
+  document.getElementById("modalExampleZh").textContent = item.exampleZh;
+  document.getElementById("wordModal").classList.add("open");
+}
+
+function closeWordModal() {
+  document.getElementById("wordModal").classList.remove("open");
+  currentModalWord = null;
+}
+
+document.getElementById("modalClose").addEventListener("click", closeWordModal);
+document.getElementById("modalDone").addEventListener("click", closeWordModal);
+document.getElementById("modalSpeak").addEventListener("click", () => { if (currentModalWord) speak(currentModalWord); });
+document.getElementById("wordModal").addEventListener("click", (e) => { if (e.target.id === "wordModal") closeWordModal(); });
+
+function updateSM2(word, quality) {
+  const today = getTodayStr();
+  const st = progress[word] || defaultCardState(today);
+  let { ease, interval, streak, lapses } = st;
+
+  if (quality === "again") {
+    streak = 0;
+    lapses += 1;
+    interval = 1;
+    ease = Math.max(1.3, +(ease - 0.2).toFixed(2));
+  } else if (quality === "hard") {
+    streak = Math.max(1, streak + 1);
+    interval = interval <= 0 ? 2 : Math.max(2, Math.round(interval * 1.2));
+    ease = Math.max(1.3, +(ease - 0.15).toFixed(2));
+  } else if (quality === "good") {
+    streak = streak + 1;
+    if (streak === 1) interval = 3;
+    else if (streak === 2) interval = 6;
+    else interval = Math.max(6, Math.round(interval * ease));
+  } else if (quality === "easy") {
+    streak = streak + 1;
+    if (streak === 1) interval = 5;
+    else interval = Math.max(10, Math.round((interval || 5) * ease * 1.3));
+    ease = +(ease + 0.15).toFixed(2);
+  }
+
+  const dueDate = addDays(today, interval);
+  const status = (quality === "easy" || (streak >= 2 && interval >= 6)) ? "mastered" : "learning";
+
+  progress[word] = {
+    ease,
+    interval,
+    streak,
+    lapses,
+    lastReviewed: new Date().toISOString(),
+    lastRating: quality,
+    dueDate,
+    status
+  };
+  saveState(true);
+  return progress[word];
+}
+
+function getDueCount(dayFilter = "all") {
+  const today = getTodayStr();
+  return VOCAB_DATA.filter(item => {
+    if (dayFilter !== "all" && String(item.day) !== String(dayFilter)) return false;
+    const st = progress[item.word];
+    return st && st.dueDate <= today;
+  }).length;
+}
+
+function renderTelemetry() {
+  const today = getTodayStr();
+  document.getElementById("headerDate").textContent = today;
+  document.getElementById("simBadge").textContent = simOffsetDays === 0 ? "實際日期" : `模擬 +${simOffsetDays} 天`;
+
+  document.getElementById("statDue").textContent = getDueCount("all");
+  document.getElementById("statMastered").textContent = VOCAB_DATA.filter(v => progress[v.word]?.status === "mastered").length;
+  document.getElementById("statTotal").textContent = VOCAB_DATA.length;
+
+  const counts = [];
+  for (let i = 0; i < 7; i++) {
+    const dStr = addDays(today, i);
+    const c = VOCAB_DATA.filter(v => {
+      const due = progress[v.word]?.dueDate;
+      return i === 0 ? due <= dStr : due === dStr;
+    }).length;
+    counts.push({ label: i === 0 ? "今天" : dStr.slice(5), count: c });
+  }
+  const maxC = Math.max(1, ...counts.map(x => x.count));
+  document.getElementById("chart7Days").innerHTML = counts.map(x => `
+    <div class="bar-col">
+      <div class="bar-count">${x.count}</div>
+      <div class="bar-fill" style="height:${Math.round((x.count / maxC) * 58) + 4}px"></div>
+      <div class="bar-label">${x.label}</div>
+    </div>
+  `).join("");
+}
+
+function statusLabel(st, today) {
+  if (st.status === "mastered") return `<span class="pill pill-mastered">已掌握 · ${st.dueDate.slice(5)}</span>`;
+  if (st.dueDate > today) return `<span class="pill pill-learning">已安排 · ${st.dueDate.slice(5)}</span>`;
+  if (st.lastReviewed) return `<span class="pill pill-due">複習到期</span>`;
+  return `<span class="pill pill-new">新單字</span>`;
+}
+
+function updateCurrentMetaUI() {
+  const total = deckList.length;
+  document.getElementById("slideCounter").textContent = total > 0 ? `${currentIndex + 1} / ${total}` : "0 / 0";
+  const item = deckList[currentIndex];
+  if (!item) {
+    document.getElementById("currentMetaText").textContent = queueOnlyDue ? "今日到期佇列已清空" : "沒有符合條件的單字";
+    return;
+  }
+  const st = progress[item.word];
+  const isRev = revealedSet.has(item.word);
+  document.getElementById("btnToggleReveal").textContent = isRev ? "隱藏中文" : "翻面看中文";
+  const statusZh = st.status === "mastered" ? "已掌握" : (st.lastReviewed ? "複習中" : "新單字");
+  document.getElementById("currentMetaText").textContent =
+    `${item.word} · ${statusZh} · 下次複習：${st.dueDate}（間隔 ${st.interval} 天）· 錯 ${st.lapses} 次`;
+}
+
+function buildCarouselHTML(item, idx) {
+  const st = progress[item.word];
+  const today = getTodayStr();
+  const isRev = revealedSet.has(item.word);
+
+  return `
+    <div class="slide-card" data-idx="${idx}" data-word="${item.word}">
+      <div class="fc-top-bar">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <span class="pill">Day ${item.day}</span>
+          ${statusLabel(st, today)}
+        </div>
+        <button class="btn btn-sm" data-speak="${item.word}">發音</button>
+      </div>
+      <div class="fc-word">${item.word}</div>
+      <div class="fc-pos">${item.pos}</div>
+      <div class="fc-back" style="display:${isRev ? "block" : "none"};">
+        <div class="fc-meaning">${item.meaning}</div>
+        <div class="fc-example">${item.example}</div>
+        <div class="fc-example-zh">${item.exampleZh}</div>
+      </div>
+      <div class="fc-hint" style="display:${isRev ? "none" : "block"};">點擊卡片顯示中文與例句</div>
+    </div>
+  `;
+}
+
+function updateQueueToggleUI() {
+  const btn = document.getElementById("btnQueueMode");
+  btn.classList.toggle("active", queueOnlyDue);
+  btn.textContent = queueOnlyDue ? "🎯 今日到期優先（自動移出已評分）" : "📚 顯示全部單字（固定順序）";
+}
+
+function renderCarousel(keepIndex = false) {
+  renderTelemetry();
+  updateQueueToggleUI();
+  const today = getTodayStr();
+  const filter = document.getElementById("dayFilter").value;
+
+  let list = VOCAB_DATA.filter(item => filter === "all" || String(item.day) === filter);
+  if (queueOnlyDue) {
+    list = list.filter(item => {
+      const st = progress[item.word];
+      return st && st.dueDate <= today;
+    });
+    // Sort: Review-due words (lastReviewed != null) first, then New words
+    list.sort((a, b) => {
+      const ra = progress[a.word].lastReviewed ? 0 : 1;
+      const rb = progress[b.word].lastReviewed ? 0 : 1;
+      if (ra !== rb) return ra - rb;
+      return a.day - b.day;
+    });
+  }
+  deckList = list;
+
+  const hasCards = deckList.length > 0;
+  document.getElementById("carouselContainer").style.display = hasCards ? "block" : "none";
+  document.getElementById("carouselNav").style.display = hasCards ? "flex" : "none";
+  document.getElementById("rateGrid").style.display = hasCards ? "grid" : "none";
+  document.getElementById("emptyQueueBox").style.display = hasCards ? "none" : "block";
+
+  if (!keepIndex || currentIndex >= deckList.length) currentIndex = 0;
+
+  const track = document.getElementById("carouselTrack");
+  track.innerHTML = deckList.map((item, idx) => buildCarouselHTML(item, idx)).join("");
+
+  if (hasCards) {
+    scrollToCard(currentIndex, false);
+  }
+  updateCurrentMetaUI();
+}
+
+function scrollToCard(idx, smooth = true) {
+  const track = document.getElementById("carouselTrack");
+  if (deckList.length === 0) return;
+  const clamped = Math.max(0, Math.min(deckList.length - 1, idx));
+  currentIndex = clamped;
+  const targetCard = track.children[clamped];
+  if (targetCard) {
+    track.scrollTo({ left: targetCard.offsetLeft - track.offsetLeft, behavior: smooth ? "smooth" : "auto" });
+  }
+  updateCurrentMetaUI();
+}
+
+function refreshCardUI(word) {
+  const track = document.getElementById("carouselTrack");
+  const idx = deckList.findIndex(v => v.word === word);
+  if (idx === -1) return;
+  const el = track.children[idx];
+  if (!el) return;
+  const temp = document.createElement("div");
+  temp.innerHTML = buildCarouselHTML(deckList[idx], idx).trim();
+  track.replaceChild(temp.firstChild, el);
+}
+
+const carouselTrack = document.getElementById("carouselTrack");
+carouselTrack.addEventListener("click", (e) => {
+  const speakBtn = e.target.closest("[data-speak]");
+  if (speakBtn) {
+    e.stopPropagation();
+    speak(speakBtn.getAttribute("data-speak"));
+    return;
+  }
+  const card = e.target.closest(".slide-card");
+  if (!card) return;
+  const word = card.getAttribute("data-word");
+  if (revealedSet.has(word)) revealedSet.delete(word);
+  else revealedSet.add(word);
+  refreshCardUI(word);
+  updateCurrentMetaUI();
+});
+
+carouselTrack.addEventListener("scroll", () => {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+    const cards = Array.from(carouselTrack.children);
+    if (cards.length > 0) {
+      const center = carouselTrack.scrollLeft + carouselTrack.clientWidth / 2;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      cards.forEach((c, i) => {
+        const cCenter = (c.offsetLeft - carouselTrack.offsetLeft) + c.offsetWidth / 2;
+        const d = Math.abs(cCenter - center);
+        if (d < bestDist) { bestDist = d; bestIdx = i; }
+      });
+      if (bestIdx !== currentIndex) {
+        currentIndex = bestIdx;
+        updateCurrentMetaUI();
+      }
+    }
+    scrollTicking = false;
+  });
+});
+
+document.getElementById("btnQueueMode").addEventListener("click", () => {
+  queueOnlyDue = !queueOnlyDue;
+  renderCarousel(false);
+});
+document.getElementById("btnShowAllFallback").addEventListener("click", () => {
+  queueOnlyDue = false;
+  renderCarousel(false);
+});
+document.getElementById("btnPrevCard").addEventListener("click", () => {
+  if (currentIndex > 0) scrollToCard(currentIndex - 1, true);
+});
+document.getElementById("btnNextCard").addEventListener("click", () => {
+  if (currentIndex < deckList.length - 1) scrollToCard(currentIndex + 1, true);
+});
+document.getElementById("btnToggleReveal").addEventListener("click", () => {
+  const item = deckList[currentIndex];
+  if (!item) return;
+  if (revealedSet.has(item.word)) revealedSet.delete(item.word);
+  else revealedSet.add(item.word);
+  refreshCardUI(item.word);
+  updateCurrentMetaUI();
+});
+
+const RATE_LABELS = { again: "再一次", hard: "模糊", good: "掌握", easy: "秒答" };
+document.querySelectorAll("#rateGrid [data-rate]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const item = deckList[currentIndex];
+    if (!item) return;
+    const rate = btn.getAttribute("data-rate");
+    const res = updateSM2(item.word, rate);
+    showToast(`${item.word} [${RATE_LABELS[rate]}] → 排程至 ${res.dueDate} (${res.interval}天後)`);
+    renderWordList();
+    if (queueOnlyDue) {
+      // Remove the rated card from today's queue and keep position
+      renderCarousel(true);
+    } else {
+      refreshCardUI(item.word);
+      renderTelemetry();
+      if (currentIndex < deckList.length - 1) {
+        scrollToCard(currentIndex + 1, true);
+      } else {
+        updateCurrentMetaUI();
+      }
+    }
+  });
+});
+
+function renderBrowse() {
+  const filter = document.getElementById("browseDayFilter").value;
+  const list = VOCAB_DATA.filter(item => filter === "all" || String(item.day) === filter);
+  document.getElementById("browseGrid").innerHTML = list.map(item => `
+    <div class="browse-card">
+      <div class="bc-head">
+        <div>
+          <span class="bc-word">${item.word}</span>
+          <span class="bc-pos">${item.pos}</span>
+        </div>
+        <button class="btn btn-sm" onclick="speak('${item.word}')">發音</button>
+      </div>
+      <div class="bc-meaning">${item.meaning}</div>
+      <div class="bc-ex">${item.example}</div>
+      <div class="bc-ex-zh">${item.exampleZh}</div>
+    </div>
+  `).join("");
+}
+
+function renderQuiz() {
+  const area = document.getElementById("quizArea");
+  const pool = [...VOCAB_DATA];
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  const others = pool.filter(x => x.word !== target.word).sort(() => Math.random() - 0.5).slice(0, 3);
+  const options = [target, ...others].sort(() => Math.random() - 0.5);
+  currentQuiz = { target, answered: false };
+
+  area.innerHTML = `
+    <div style="margin-bottom:14px;">
+      <span class="pill">Day ${target.day} · ${target.pos}</span>
+      <div style="font-size:1.7rem;font-weight:800;color:var(--primary);margin:8px 0 4px;">${target.word}</div>
+      <button class="btn btn-sm" id="btnSpeakQuiz">聽發音</button>
+    </div>
+    <div>
+      ${options.map(opt => `<button class="quiz-opt" data-word="${opt.word}">${opt.meaning}</button>`).join("")}
+    </div>
+    <div id="quizFeedback" style="font-size:0.85rem;margin-top:8px;color:var(--text-muted);"></div>
+  `;
+
+  document.getElementById("btnSpeakQuiz").addEventListener("click", () => speak(target.word));
+  document.querySelectorAll(".quiz-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (currentQuiz.answered) return;
+      currentQuiz.answered = true;
+      const chosen = btn.dataset.word;
+      const isCorrect = chosen === target.word;
+      document.querySelectorAll(".quiz-opt").forEach(b => {
+        if (b.dataset.word === target.word) b.classList.add("correct");
+        else if (b.dataset.word === chosen && !isCorrect) b.classList.add("wrong");
+      });
+      const res = updateSM2(target.word, isCorrect ? "good" : "again");
+      document.getElementById("quizFeedback").innerHTML = isCorrect
+        ? `答對！下次複習：${res.dueDate}（${res.interval} 天後）。`
+        : `答錯，正確答案：${target.meaning}。已排回明天（${res.dueDate}）複習。`;
+      renderCarousel(true);
+      renderWordList();
+    });
+  });
+}
+
+function renderStory() {
+  const s = STORIES[activeStory];
+  document.getElementById("storyTitle").textContent = s.title;
+  const body = document.getElementById("storyBody");
+  body.innerHTML = s.text;
+  body.classList.toggle("story-off", !highlightOn);
+  document.getElementById("storyBtn1").className = activeStory === 1 ? "btn btn-sm btn-primary" : "btn btn-sm";
+  document.getElementById("storyBtn2").className = activeStory === 2 ? "btn btn-sm btn-primary" : "btn btn-sm";
+  document.getElementById("storyBtn3").className = activeStory === 3 ? "btn btn-sm btn-primary" : "btn btn-sm";
+  document.getElementById("toggleHighlight").textContent = `標示單字：${highlightOn ? "開" : "關"}`;
+}
+
+document.getElementById("storyBody").addEventListener("click", (e) => {
+  const el = e.target.closest("[data-word]");
+  if (el) openWordModal(el.getAttribute("data-word"));
+});
+
+function renderWordList() {
+  const filter = document.getElementById("listFilter").value;
+  const today = getTodayStr();
+  const rows = VOCAB_DATA.filter(item => {
+    const st = progress[item.word];
+    if (filter === "scheduled") return st.dueDate > today;
+    if (filter === "due") return st.dueDate <= today;
+    if (filter === "mastered") return st.status === "mastered";
+    if (filter === "unmastered") return st.status !== "mastered";
+    if (filter === "1" || filter === "2" || filter === "3") return String(item.day) === filter;
+    return true;
+  });
+  document.getElementById("listCount").textContent = `共 ${rows.length} 字`;
+  document.getElementById("wordListContainer").innerHTML = rows.map(item => {
+    const st = progress[item.word];
+    const rateZh = st.lastRating ? ` · 上次：${RATE_LABELS[st.lastRating]}` : "";
+    return `
+      <div class="word-row">
+        <div class="wr-main" style="cursor:pointer;" onclick="openWordModal('${item.word}')">
+          <div class="wr-title">${item.word} <span style="font-size:0.78rem;color:var(--accent);">${item.pos}</span></div>
+          <div style="font-size:0.88rem;">${item.meaning}</div>
+          <div class="wr-meta">Day ${item.day} · 下次複習 ${st.dueDate}（${st.interval}天）${rateZh}</div>
+        </div>
+        <div><button class="btn btn-sm" onclick="speak('${item.word}')">發音</button></div>
+      </div>
+    `;
+  }).join("");
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+document.getElementById("btnSimNextDay").addEventListener("click", () => {
+  simOffsetDays += 1;
+  renderCarousel(false);
+  renderWordList();
+  showToast(`已模擬跳轉到 ${getTodayStr()}`);
+});
+document.getElementById("btnSimReset").addEventListener("click", () => {
+  simOffsetDays = 0;
+  renderCarousel(false);
+  renderWordList();
+  showToast("已回到實際日期");
+});
+document.getElementById("dayFilter").addEventListener("change", () => renderCarousel(false));
+document.getElementById("browseDayFilter").addEventListener("change", renderBrowse);
+document.getElementById("btnNewQuiz").addEventListener("click", renderQuiz);
+document.getElementById("storyBtn1").addEventListener("click", () => { activeStory = 1; renderStory(); });
+document.getElementById("storyBtn2").addEventListener("click", () => { activeStory = 2; renderStory(); });
+document.getElementById("storyBtn3").addEventListener("click", () => { activeStory = 3; renderStory(); });
+document.getElementById("toggleHighlight").addEventListener("click", () => { highlightOn = !highlightOn; renderStory(); });
+document.getElementById("listFilter").addEventListener("change", renderWordList);
+
+document.getElementById("btnExport").addEventListener("click", () => {
+  const payload = JSON.stringify({ version: 7, progress }, null, 2);
+  const blob = new Blob([payload], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `milo-toeic-progress-${getTodayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("已下載 JSON 備份");
+});
+
+document.getElementById("btnCopyJson").addEventListener("click", async () => {
+  const payload = JSON.stringify({ version: 7, progress }, null, 2);
+  document.getElementById("jsonBox").value = payload;
+  try {
+    await navigator.clipboard.writeText(payload);
+    showToast("已複製 JSON 到剪貼簿");
+  } catch (e) {
+    showToast("已填入文字框，請手動複製");
+  }
+});
+
+document.getElementById("btnImportText").addEventListener("click", () => {
+  const raw = document.getElementById("jsonBox").value.trim();
+  if (!raw) return showToast("請先貼上 JSON 內容");
+  try {
+    const parsed = JSON.parse(raw);
+    const incoming = parsed.progress ? parsed.progress : parsed;
+    let merged = 0;
+    Object.keys(incoming).forEach(word => {
+      const inc = incoming[word];
+      const cur = progress[word];
+      if (!cur) { progress[word] = inc; merged++; }
+      else {
+        const incTime = inc.lastReviewed ? new Date(inc.lastReviewed).getTime() : 0;
+        const curTime = cur.lastReviewed ? new Date(cur.lastReviewed).getTime() : 0;
+        if (incTime >= curTime) { progress[word] = { ...cur, ...inc }; merged++; }
+      }
+    });
+    saveState(true);
+    renderCarousel(false);
+    renderWordList();
+    showToast(`合併完成，共更新 ${merged} 筆紀錄`);
+  } catch (e) {
+    showToast("JSON 格式錯誤，請檢查括號與引號");
+  }
+});
+
+document.getElementById("btnResetAll").addEventListener("click", () => {
+  if (!confirm("確定要把所有單字進度重設歸零嗎？")) return;
+  const today = getTodayStr();
+  VOCAB_DATA.forEach(item => { progress[item.word] = defaultCardState(today); });
+  saveState(true);
+  renderCarousel(false);
+  renderWordList();
+  showToast("已重設全部進度");
+});
+
+loadState();
+renderCarousel(false);
+renderBrowse();
+renderQuiz();
+renderStory();
+renderWordList();
+</script>
+</body>
+</html>

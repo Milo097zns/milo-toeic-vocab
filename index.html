@@ -28,7 +28,7 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
-    padding-bottom: 48px;
+    padding-bottom: 56px;
   }
   header {
     background: var(--primary);
@@ -50,7 +50,7 @@
   .brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.3px; }
   .brand p { font-size: 0.78rem; opacity: 0.85; }
   .date-badge {
-    background: rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.16);
     padding: 5px 10px;
     border-radius: 999px;
     font-size: 0.78rem;
@@ -81,7 +81,6 @@
     cursor: pointer;
     white-space: nowrap;
     min-height: 40px;
-    transition: all 0.15s ease;
   }
   .tab-btn.active {
     background: var(--primary);
@@ -97,6 +96,24 @@
     padding: 16px;
     box-shadow: var(--shadow);
     margin-bottom: 14px;
+  }
+  .save-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background: #e6f2ec;
+    color: #1f4d3a;
+    border: 1px solid #c3dfd0;
+  }
+  .save-banner.warn {
+    background: #fdf0ec;
+    color: #8c2d2a;
+    border-color: #f0c2be;
   }
   .stats-grid {
     display: grid;
@@ -117,7 +134,7 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 6px;
-    height: 90px;
+    height: 92px;
     padding-top: 12px;
   }
   .bar-col {
@@ -128,14 +145,14 @@
     height: 100%;
     justify-content: flex-end;
   }
-  .bar-count { font-size: 0.72rem; font-weight: 600; color: var(--primary); margin-bottom: 3px; }
+  .bar-count { font-size: 0.72rem; font-weight: 700; color: var(--primary); margin-bottom: 3px; }
   .bar-fill {
     width: 100%;
     max-width: 34px;
     background: var(--primary-light);
     border-radius: 6px 6px 2px 2px;
     min-height: 4px;
-    transition: height 0.25s ease;
+    transition: height 0.2s ease;
   }
   .bar-label { font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; }
   .sim-controls {
@@ -155,14 +172,13 @@
     font-weight: 600;
     cursor: pointer;
     min-height: 42px;
-    transition: transform 0.08s ease, background 0.15s ease;
   }
   .btn:active { transform: scale(0.97); }
   .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
   .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
   .btn-sm { padding: 6px 10px; font-size: 0.8rem; min-height: 36px; }
 
-  /* Swipeable Carousel Flashcards */
+  /* Swipeable Carousel */
   .carousel-hint-bar {
     display: flex;
     justify-content: space-between;
@@ -188,8 +204,8 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 24px 20px;
-    min-height: 250px;
+    padding: 26px 20px;
+    min-height: 255px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -218,6 +234,7 @@
     font-weight: 600;
   }
   .pill-mastered { background: #d8f0e1; color: #1b4332; }
+  .pill-learning { background: #e3ecf5; color: #204a6b; }
   .pill-due { background: #f8e5d0; color: #8c4f13; }
   .fc-word { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 14px 0 4px; }
   .fc-pos { font-size: 0.9rem; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
@@ -243,23 +260,23 @@
     color: #fff;
     border-radius: 10px;
     padding: 10px 6px;
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     font-weight: 700;
     cursor: pointer;
-    min-height: 48px;
+    min-height: 52px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
   }
   .rate-btn:active { transform: scale(0.96); }
-  .rate-btn span { font-size: 0.7rem; font-weight: 400; opacity: 0.9; }
+  .rate-btn span { font-size: 0.7rem; font-weight: 400; opacity: 0.92; margin-top: 2px; }
   .rate-again { background: var(--danger); }
   .rate-hard { background: var(--warn); }
   .rate-good { background: var(--good); }
   .rate-easy { background: var(--easy); }
 
-  /* Free Browse Card Grid */
+  /* Free Browse */
   .browse-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -278,12 +295,7 @@
     flex-direction: column;
     gap: 6px;
   }
-  .bc-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
+  .bc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .bc-word { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
   .bc-pos { font-size: 0.82rem; color: var(--accent); font-weight: 600; }
   .bc-meaning { font-size: 0.98rem; font-weight: 700; color: var(--text); }
@@ -291,12 +303,7 @@
   .bc-ex-zh { font-size: 0.8rem; color: var(--text-muted); }
 
   /* Story Mode */
-  .story-text {
-    font-size: 1rem;
-    line-height: 1.95;
-    color: var(--text);
-    white-space: pre-line;
-  }
+  .story-text { font-size: 1rem; line-height: 1.95; color: var(--text); white-space: pre-line; }
   .story-text .hl {
     background: #e3ece7;
     color: var(--primary);
@@ -306,21 +313,10 @@
     border-bottom: 2px solid var(--accent);
     cursor: pointer;
     display: inline-block;
-    transition: transform 0.08s ease, background 0.15s ease;
   }
-  .story-text .hl:active {
-    transform: scale(0.95);
-    background: #cddfd5;
-  }
-  .story-off .hl {
-    background: transparent;
-    color: inherit;
-    font-weight: inherit;
-    padding: 0;
-    border: none;
-  }
+  .story-off .hl { background: transparent; color: inherit; font-weight: inherit; padding: 0; border: none; }
 
-  /* Centered Word Card Modal */
+  /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -330,7 +326,6 @@
     align-items: center;
     padding: 20px;
     z-index: 100;
-    backdrop-filter: blur(2px);
   }
   .modal-backdrop.open { display: flex; }
   .modal-card {
@@ -343,11 +338,6 @@
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
     text-align: center;
     position: relative;
-    animation: popIn 0.16s ease-out;
-  }
-  @keyframes popIn {
-    from { opacity: 0; transform: scale(0.92); }
-    to { opacity: 1; transform: scale(1); }
   }
   .modal-close {
     position: absolute;
@@ -362,21 +352,10 @@
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
-  .modal-day-pill { display: inline-block; margin-bottom: 6px; }
   .modal-word { font-size: 1.9rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
   .modal-pos { font-size: 0.9rem; color: var(--accent); font-weight: 700; margin: 4px 0 12px; }
-  .modal-meaning {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 12px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
+  .modal-meaning { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
   .modal-example { font-size: 0.95rem; color: var(--text); margin-bottom: 4px; }
   .modal-example-zh { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; }
   .modal-actions { display: flex; justify-content: center; gap: 10px; }
@@ -393,8 +372,7 @@
   .word-row:last-child { border-bottom: none; }
   .wr-main { flex: 1; min-width: 0; }
   .wr-title { font-size: 1rem; font-weight: 700; color: var(--primary); }
-  .wr-meta { font-size: 0.78rem; color: var(--text-muted); }
-  .wr-actions { display: flex; gap: 6px; align-items: center; }
+  .wr-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
 
   /* Quiz */
   .quiz-opt {
@@ -437,9 +415,12 @@
     pointer-events: none;
     transition: opacity 0.25s ease;
     z-index: 120;
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .toast.show { opacity: 1; }
-  .empty-state { text-align: center; padding: 36px 16px; color: var(--text-muted); }
 </style>
 </head>
 <body>
@@ -448,20 +429,25 @@
   <div class="header-inner">
     <div class="brand">
       <h1>Milo's TOEIC Vocab Files</h1>
-      <p>個人遺忘曲線 · 滑動單字卡 · 英文劇情記憶</p>
+      <p>修復版 v6 · 本地自動存檔 · 完整 SM-2 排程</p>
     </div>
-    <div class="date-badge" id="headerDate">2026-12-24</div>
+    <div class="date-badge" id="headerDate">--</div>
   </div>
 </header>
 
 <main>
+  <div class="save-banner" id="saveBanner">
+    <span id="saveStatusText">正在檢查瀏覽器自動存檔…</span>
+    <span id="saveTimeText"></span>
+  </div>
+
   <div class="nav-tabs" id="navTabs">
     <button class="tab-btn active" data-tab="study">單字卡 (SM-2)</button>
     <button class="tab-btn" data-tab="browse">自由瀏覽卡</button>
     <button class="tab-btn" data-tab="quiz">隨機測驗</button>
     <button class="tab-btn" data-tab="story">英文劇情記憶</button>
-    <button class="tab-btn" data-tab="list">單字總覽 / 狀態</button>
-    <button class="tab-btn" data-tab="data">匯入 / 匯出 JSON</button>
+    <button class="tab-btn" data-tab="list">單字總覽 / 排程</button>
+    <button class="tab-btn" data-tab="data">備份 / 還原 JSON</button>
   </div>
 
   <!-- SM-2 Swipeable Study Tab -->
@@ -485,7 +471,7 @@
           <div class="stat-lbl">總單字數</div>
         </div>
       </div>
-      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;">未來 7 天到期分布</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;">未來 7 天到期分布（按四顆按鈕都會立刻往後排）</div>
       <div class="chart-row" id="chart7Days"></div>
       <div class="sim-controls">
         <button class="btn btn-sm btn-accent" id="btnSimNextDay">+1 天模擬</button>
@@ -499,7 +485,7 @@
     </div>
 
     <div class="carousel-hint-bar">
-      <span>左右滑動切換單字，點卡片顯示中文與例句</span>
+      <span>左右滑動選字，點卡片翻面</span>
       <span id="slideCounter">1 / 41</span>
     </div>
 
@@ -512,13 +498,13 @@
     </div>
 
     <div class="rate-grid" id="rateGrid">
-      <button class="rate-btn rate-again" data-rate="again">再一次<span>1天 / 扣ease</span></button>
-      <button class="rate-btn rate-hard" data-rate="hard">模糊<span>×1.2天</span></button>
-      <button class="rate-btn rate-good" data-rate="good">掌握<span>標準SM-2</span></button>
-      <button class="rate-btn rate-easy" data-rate="easy">秒答<span>拉長間隔</span></button>
+      <button class="rate-btn rate-again" data-rate="again">再一次<span>1天後</span></button>
+      <button class="rate-btn rate-hard" data-rate="hard">模糊<span>2天後</span></button>
+      <button class="rate-btn rate-good" data-rate="good">掌握<span>3天/6天+</span></button>
+      <button class="rate-btn rate-easy" data-rate="easy">秒答<span>5天/10天+</span></button>
     </div>
     <div id="currentMetaText" style="text-align:center;font-size:0.8rem;color:var(--text-muted);">
-      評分後會自動更新熟練度與下次複習日，並滑到下一張
+      點選熟練度後會自動儲存並滑到下一張
     </div>
   </section>
 
@@ -526,7 +512,7 @@
   <section id="tab-browse" class="panel">
     <div class="card-box">
       <div class="filter-bar" style="margin-bottom:0;">
-        <strong>自由瀏覽單字卡（全部展開，隨時直接滑著看）</strong>
+        <strong>自由瀏覽單字卡（全部展開）</strong>
         <select id="browseDayFilter" style="margin-left:auto;">
           <option value="all">全部 (41字)</option>
           <option value="1">Day 1 (20字)</option>
@@ -541,7 +527,7 @@
   <section id="tab-quiz" class="panel">
     <div class="card-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong>隨機測驗（答題同步更新遺忘曲線）</strong>
+        <strong>隨機測驗（答題同步更新排程）</strong>
         <button class="btn btn-sm" id="btnNewQuiz">換一題</button>
       </div>
       <div id="quizArea"></div>
@@ -557,7 +543,7 @@
         <button class="btn btn-sm" id="toggleHighlight" style="margin-left:auto;">標示單字：開</button>
       </div>
       <h3 id="storyTitle" style="color:var(--primary);margin-bottom:6px;">Day 1: The Rookie's Interview Day</h3>
-      <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">點擊故事中的任何標示單字，即可彈出置中單字卡。</p>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">點擊故事中的標示單字，彈出中文與例句。</p>
       <div class="story-text" id="storyBody"></div>
     </div>
   </section>
@@ -568,9 +554,10 @@
       <div class="filter-bar">
         <select id="listFilter">
           <option value="all">全部單字</option>
+          <option value="scheduled">已安排下次複習</option>
           <option value="due">今日到期</option>
-          <option value="unmastered">未掌握</option>
           <option value="mastered">已掌握</option>
+          <option value="unmastered">未掌握</option>
           <option value="1">Day 1</option>
           <option value="2">Day 2</option>
         </select>
@@ -583,25 +570,26 @@
   <!-- Data Import / Export Tab -->
   <section id="tab-data" class="panel">
     <div class="card-box">
-      <h3 style="margin-bottom:8px;color:var(--primary);">匯出 / 匯入進度 JSON</h3>
+      <h3 style="margin-bottom:8px;color:var(--primary);">備份 / 還原進度 JSON</h3>
       <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">
-        相容 <code>{"progress": {...}}</code> 格式。匯入採<strong>合併模式</strong>（同一個單字以較新的 <code>lastReviewed</code> 覆蓋，不會洗掉既有進度）。
+        只要不是無痕視窗，進度會自動存在這個網址的瀏覽器裡。若要跨手機與電腦同步，可下載備份後貼到另一台匯入。
       </p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
         <button class="btn btn-primary" id="btnExport">下載 JSON 備份</button>
-        <button class="btn" id="btnCopyJson">複製 JSON 到剪貼簿</button>
-        <button class="btn btn-accent" id="btnImportText">從下方文字合併匯入</button>
+        <button class="btn" id="btnCopyJson">複製 JSON</button>
+        <button class="btn btn-accent" id="btnImportText">合併匯入下方 JSON</button>
+        <button class="btn" id="btnResetAll" style="color:var(--danger);border-color:#e6b8b6;">全部重設歸零</button>
       </div>
-      <textarea id="jsonBox" placeholder='貼上你的 {"progress": {...}} JSON 後按「從下方文字合併匯入」'></textarea>
+      <textarea id="jsonBox" placeholder='貼上 {"progress": {...}} JSON 後按「合併匯入下方 JSON」'></textarea>
     </div>
   </section>
 </main>
 
-<!-- Centered Word Card Modal -->
+<!-- Modal -->
 <div class="modal-backdrop" id="wordModal">
   <div class="modal-card" role="dialog" aria-modal="true">
     <button class="modal-close" id="modalClose" aria-label="關閉">×</button>
-    <div class="modal-day-pill"><span class="pill" id="modalDay">Day 1</span></div>
+    <div style="margin-bottom:6px;"><span class="pill" id="modalDay">Day 1</span></div>
     <div class="modal-word" id="modalWord">word</div>
     <div class="modal-pos" id="modalPos">n.</div>
     <div class="modal-meaning" id="modalMeaning">意思</div>
@@ -617,10 +605,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = "milo_toeic_vocab_v1";
-
-const BASE_TODAY = new Date().toISOString().slice(0, 10);
-let simOffsetDays = 0;
+const STORAGE_KEY = "milo_toeic_vocab_v6";
+const LEGACY_KEYS = ["milo_toeic_vocab_v1"];
 
 const VOCAB_DATA = [
   // Day 1 (20 words)
@@ -644,7 +630,6 @@ const VOCAB_DATA = [
   { day: 1, word: "require", pos: "v.", meaning: "要求、需要", example: "This role will require strong teamwork.", exampleZh: "這個角色需要很強的團隊合作能力。" },
   { day: 1, word: "notify", pos: "v.", meaning: "通知、告知", example: "We will notify you of the final result.", exampleZh: "我們會通知你最終結果。" },
   { day: 1, word: "complete", pos: "v./adj.", meaning: "完成；完整的", example: "Please complete the survey online.", exampleZh: "請在線上完成問卷。" },
-
   // Day 2 (21 words)
   { day: 2, word: "conference", pos: "n.", meaning: "研討會、大型會議", example: "They flew to Taipei for a tech conference.", exampleZh: "他們飛往台北參加科技研討會。" },
   { day: 2, word: "agenda", pos: "n.", meaning: "議程", example: "I attached the agenda for today's talk.", exampleZh: "我附上了今天會議的議程。" },
@@ -688,16 +673,29 @@ You immediately called for a full <span class="hl" data-word="refund">refund</sp
   }
 };
 
+// Local timezone YYYY-MM-DD (fixes UTC off-by-one bug in Taiwan UTC+8!)
+function formatLocalDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+const BASE_TODAY = formatLocalDate(new Date());
+let simOffsetDays = 0;
+
 function getTodayStr() {
-  const d = new Date(BASE_TODAY + "T00:00:00");
+  const parts = BASE_TODAY.split("-").map(Number);
+  const d = new Date(parts[0], parts[1] - 1, parts[2]);
   d.setDate(d.getDate() + simOffsetDays);
-  return d.toISOString().slice(0, 10);
+  return formatLocalDate(d);
 }
 
 function addDays(dateStr, days) {
-  const d = new Date(dateStr + "T00:00:00");
+  const parts = String(dateStr).split("-").map(Number);
+  const d = new Date(parts[0], parts[1] - 1, parts[2]);
   d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
+  return formatLocalDate(d);
 }
 
 function defaultCardState(dateStr) {
@@ -707,8 +705,9 @@ function defaultCardState(dateStr) {
     streak: 0,
     lapses: 0,
     lastReviewed: null,
+    lastRating: null,
     dueDate: dateStr,
-    status: "unmastered"
+    status: "new" // new | learning | mastered
   };
 }
 
@@ -721,44 +720,117 @@ let highlightOn = true;
 let activeStory = 1;
 let currentModalWord = null;
 let scrollTicking = false;
+let storageAvailable = true;
 
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      progress = parsed.progress ? parsed.progress : parsed;
-    }
-  } catch (e) { progress = {}; }
-
-  const today = getTodayStr();
-  VOCAB_DATA.forEach(item => {
-    if (!progress[item.word]) {
-      progress[item.word] = defaultCardState(today);
-    }
-  });
+function updateSaveBanner(ok, msg) {
+  const banner = document.getElementById("saveBanner");
+  const text = document.getElementById("saveStatusText");
+  const timeEl = document.getElementById("saveTimeText");
+  banner.classList.toggle("warn", !ok);
+  text.textContent = msg;
+  const now = new Date();
+  timeEl.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
 }
 
-function saveState() {
+function testStorage() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ progress }));
-  } catch (e) {}
+    const k = "__milo_test__";
+    localStorage.setItem(k, "1");
+    const ok = localStorage.getItem(k) === "1";
+    localStorage.removeItem(k);
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+function loadState() {
+  storageAvailable = testStorage();
+  progress = {};
+
+  if (storageAvailable) {
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      for (const lk of LEGACY_KEYS) {
+        const lraw = localStorage.getItem(lk);
+        if (lraw) { raw = lraw; break; }
+      }
+    }
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        progress = parsed && parsed.progress ? parsed.progress : (parsed || {});
+      } catch (e) {
+        progress = {};
+      }
+    }
+  }
+
+  const today = getTodayStr();
+  let migrated = 0;
+  VOCAB_DATA.forEach(item => {
+    const cur = progress[item.word];
+    if (!cur || typeof cur !== "object") {
+      progress[item.word] = defaultCardState(today);
+    } else {
+      progress[item.word] = {
+        ease: typeof cur.ease === "number" ? cur.ease : 2.5,
+        interval: typeof cur.interval === "number" ? cur.interval : 0,
+        streak: typeof cur.streak === "number" ? cur.streak : 0,
+        lapses: typeof cur.lapses === "number" ? cur.lapses : 0,
+        lastReviewed: cur.lastReviewed || null,
+        lastRating: cur.lastRating || null,
+        dueDate: typeof cur.dueDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(cur.dueDate) ? cur.dueDate : today,
+        status: cur.status === "mastered" ? "mastered" : (cur.lastReviewed ? "learning" : "new")
+      };
+      if (cur.lastReviewed) migrated++;
+    }
+  });
+
+  if (storageAvailable) {
+    saveState(false);
+    updateSaveBanner(true, migrated > 0 ? `自動存檔正常（已載入 ${migrated} 筆學習紀錄）` : "自動存檔正常（目前尚無評分紀錄）");
+  } else {
+    updateSaveBanner(false, "瀏覽器封鎖自動存檔！請改用一般視窗或手動下載 JSON 備份");
+  }
+}
+
+function saveState(showTime = true) {
+  if (!storageAvailable) {
+    updateSaveBanner(false, "瀏覽器封鎖自動存檔，重整會遺失，請記得下載 JSON 備份");
+    return false;
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 6, updatedAt: new Date().toISOString(), progress }));
+    if (showTime) {
+      const reviewedCount = Object.values(progress).filter(v => v && v.lastReviewed).length;
+      updateSaveBanner(true, `已自動存檔（累計已評分 ${reviewedCount} / ${VOCAB_DATA.length} 字）`);
+    }
+    return true;
+  } catch (e) {
+    storageAvailable = false;
+    updateSaveBanner(false, "寫入 LocalStorage 失敗（可能空間已滿或權限受限）");
+    return false;
+  }
 }
 
 function showToast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg;
   t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 1900);
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2100);
 }
 
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.rate = 0.92;
-  window.speechSynthesis.speak(u);
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
 }
 
 function openWordModal(word) {
@@ -781,13 +853,10 @@ function closeWordModal() {
 
 document.getElementById("modalClose").addEventListener("click", closeWordModal);
 document.getElementById("modalDone").addEventListener("click", closeWordModal);
-document.getElementById("modalSpeak").addEventListener("click", () => {
-  if (currentModalWord) speak(currentModalWord);
-});
-document.getElementById("wordModal").addEventListener("click", (e) => {
-  if (e.target.id === "wordModal") closeWordModal();
-});
+document.getElementById("modalSpeak").addEventListener("click", () => { if (currentModalWord) speak(currentModalWord); });
+document.getElementById("wordModal").addEventListener("click", (e) => { if (e.target.id === "wordModal") closeWordModal(); });
 
+// Clear, guaranteed-advancing scheduling for all 4 buttons
 function updateSM2(word, quality) {
   const today = getTodayStr();
   const st = progress[word] || defaultCardState(today);
@@ -796,25 +865,26 @@ function updateSM2(word, quality) {
   if (quality === "again") {
     streak = 0;
     lapses += 1;
-    interval = 1;
+    interval = 1; // Schedule for tomorrow
     ease = Math.max(1.3, +(ease - 0.2).toFixed(2));
   } else if (quality === "hard") {
-    streak = streak + 1;
-    interval = Math.max(1, Math.round((interval || 1) * 1.2));
+    streak = Math.max(1, streak + 1);
+    interval = interval <= 0 ? 2 : Math.max(2, Math.round(interval * 1.2));
     ease = Math.max(1.3, +(ease - 0.15).toFixed(2));
   } else if (quality === "good") {
     streak = streak + 1;
-    if (streak === 1) interval = 1;
+    if (streak === 1) interval = 3;
     else if (streak === 2) interval = 6;
-    else interval = Math.max(1, Math.round(interval * ease));
+    else interval = Math.max(6, Math.round(interval * ease));
   } else if (quality === "easy") {
     streak = streak + 1;
-    interval = Math.max(4, Math.round((interval || 2) * ease * 1.3));
+    if (streak === 1) interval = 5;
+    else interval = Math.max(10, Math.round((interval || 5) * ease * 1.3));
     ease = +(ease + 0.15).toFixed(2);
   }
 
   const dueDate = addDays(today, interval);
-  const status = (streak >= 2 && interval >= 6) ? "mastered" : "unmastered";
+  const status = (quality === "easy" || (streak >= 2 && interval >= 6)) ? "mastered" : "learning";
 
   progress[word] = {
     ease,
@@ -822,10 +892,11 @@ function updateSM2(word, quality) {
     streak,
     lapses,
     lastReviewed: new Date().toISOString(),
+    lastRating: quality,
     dueDate,
     status
   };
-  saveState();
+  saveState(true);
   return progress[word];
 }
 
@@ -866,6 +937,12 @@ function renderTelemetry() {
   `).join("");
 }
 
+function statusLabel(st, today) {
+  if (st.status === "mastered") return `<span class="pill pill-mastered">已掌握 · ${st.dueDate.slice(5)}</span>`;
+  if (st.dueDate > today) return `<span class="pill pill-learning">已安排 · ${st.dueDate.slice(5)}</span>`;
+  return `<span class="pill pill-due">今日到期</span>`;
+}
+
 function updateCurrentMetaUI() {
   const total = deckList.length;
   document.getElementById("slideCounter").textContent = total > 0 ? `${currentIndex + 1} / ${total}` : "0 / 0";
@@ -874,25 +951,22 @@ function updateCurrentMetaUI() {
   const st = progress[item.word];
   const isRev = revealedSet.has(item.word);
   document.getElementById("btnToggleReveal").textContent = isRev ? "隱藏中文" : "翻面看中文";
+  const statusZh = st.status === "mastered" ? "已掌握" : (st.lastReviewed ? "學習中" : "新單字");
   document.getElementById("currentMetaText").textContent =
-    `${item.word} · 狀態：${st.status === "mastered" ? "已掌握" : "學習中"} · 下次到期：${st.dueDate} · 錯 ${st.lapses} 次`;
+    `${item.word} · ${statusZh} · 下次複習：${st.dueDate}（間隔 ${st.interval} 天）· 錯 ${st.lapses} 次`;
 }
 
 function buildCarouselHTML(item, idx) {
   const st = progress[item.word];
   const today = getTodayStr();
   const isRev = revealedSet.has(item.word);
-  const statusPill = st.status === "mastered"
-    ? `<span class="pill pill-mastered">已掌握</span>`
-    : (st.dueDate <= today ? `<span class="pill pill-due">到期</span>` : `<span class="pill">排程 ${st.dueDate.slice(5)}</span>`);
 
   return `
     <div class="slide-card" data-idx="${idx}" data-word="${item.word}">
       <div class="fc-top-bar">
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <span class="pill">Day ${item.day}</span>
-          ${statusPill}
-          <span class="pill">ease ${st.ease}</span>
+          ${statusLabel(st, today)}
         </div>
         <button class="btn btn-sm" data-speak="${item.word}">發音</button>
       </div>
@@ -974,10 +1048,7 @@ carouselTrack.addEventListener("scroll", () => {
       cards.forEach((c, i) => {
         const cCenter = (c.offsetLeft - carouselTrack.offsetLeft) + c.offsetWidth / 2;
         const d = Math.abs(cCenter - center);
-        if (d < bestDist) {
-          bestDist = d;
-          bestIdx = i;
-        }
+        if (d < bestDist) { bestDist = d; bestIdx = i; }
       });
       if (bestIdx !== currentIndex) {
         currentIndex = bestIdx;
@@ -1003,6 +1074,7 @@ document.getElementById("btnToggleReveal").addEventListener("click", () => {
   updateCurrentMetaUI();
 });
 
+const RATE_LABELS = { again: "再一次", hard: "模糊", good: "掌握", easy: "秒答" };
 document.querySelectorAll("#rateGrid [data-rate]").forEach(btn => {
   btn.addEventListener("click", () => {
     const item = deckList[currentIndex];
@@ -1012,7 +1084,7 @@ document.querySelectorAll("#rateGrid [data-rate]").forEach(btn => {
     refreshCardUI(item.word);
     renderTelemetry();
     renderWordList();
-    showToast(`${item.word} → 下次複習：${res.interval} 天後 (${res.dueDate})`);
+    showToast(`${item.word} [${RATE_LABELS[rate]}] → 排程至 ${res.dueDate} (${res.interval}天後)`);
     if (currentIndex < deckList.length - 1) {
       scrollToCard(currentIndex + 1, true);
     } else {
@@ -1055,9 +1127,7 @@ function renderQuiz() {
       <button class="btn btn-sm" id="btnSpeakQuiz">聽發音</button>
     </div>
     <div>
-      ${options.map(opt => `
-        <button class="quiz-opt" data-word="${opt.word}">${opt.meaning}</button>
-      `).join("")}
+      ${options.map(opt => `<button class="quiz-opt" data-word="${opt.word}">${opt.meaning}</button>`).join("")}
     </div>
     <div id="quizFeedback" style="font-size:0.85rem;margin-top:8px;color:var(--text-muted);"></div>
   `;
@@ -1074,10 +1144,9 @@ function renderQuiz() {
         else if (b.dataset.word === chosen && !isCorrect) b.classList.add("wrong");
       });
       const res = updateSM2(target.word, isCorrect ? "good" : "again");
-      document.getElementById("quizFeedback").innerHTML =
-        isCorrect
-          ? `答對！已更新曲線：下次複習 ${res.dueDate}（${res.interval} 天後）。`
-          : `答錯，正確答案：${target.meaning}。已歸零並排回近期複習。`;
+      document.getElementById("quizFeedback").innerHTML = isCorrect
+        ? `答對！下次複習：${res.dueDate}（${res.interval} 天後）。`
+        : `答錯，正確答案：${target.meaning}。已排回明天（${res.dueDate}）複習。`;
       refreshCardUI(target.word);
       renderTelemetry();
       renderWordList();
@@ -1107,6 +1176,7 @@ function renderWordList() {
   const today = getTodayStr();
   const rows = VOCAB_DATA.filter(item => {
     const st = progress[item.word];
+    if (filter === "scheduled") return st.dueDate > today;
     if (filter === "due") return st.dueDate <= today;
     if (filter === "mastered") return st.status === "mastered";
     if (filter === "unmastered") return st.status !== "mastered";
@@ -1116,16 +1186,15 @@ function renderWordList() {
   document.getElementById("listCount").textContent = `共 ${rows.length} 字`;
   document.getElementById("wordListContainer").innerHTML = rows.map(item => {
     const st = progress[item.word];
+    const rateZh = st.lastRating ? ` · 上次：${RATE_LABELS[st.lastRating]}` : "";
     return `
       <div class="word-row">
         <div class="wr-main" style="cursor:pointer;" onclick="openWordModal('${item.word}')">
           <div class="wr-title">${item.word} <span style="font-size:0.78rem;color:var(--accent);">${item.pos}</span></div>
           <div style="font-size:0.88rem;">${item.meaning}</div>
-          <div class="wr-meta">Day ${item.day} · ${st.status} · 到期 ${st.dueDate} · 錯 ${st.lapses} 次</div>
+          <div class="wr-meta">Day ${item.day} · 下次複習 ${st.dueDate}（${st.interval}天）${rateZh}</div>
         </div>
-        <div class="wr-actions">
-          <button class="btn btn-sm" onclick="speak('${item.word}')">發音</button>
-        </div>
+        <div><button class="btn btn-sm" onclick="speak('${item.word}')">發音</button></div>
       </div>
     `;
   }).join("");
@@ -1161,7 +1230,7 @@ document.getElementById("toggleHighlight").addEventListener("click", () => { hig
 document.getElementById("listFilter").addEventListener("change", renderWordList);
 
 document.getElementById("btnExport").addEventListener("click", () => {
-  const payload = JSON.stringify({ progress }, null, 2);
+  const payload = JSON.stringify({ version: 6, progress }, null, 2);
   const blob = new Blob([payload], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -1173,13 +1242,13 @@ document.getElementById("btnExport").addEventListener("click", () => {
 });
 
 document.getElementById("btnCopyJson").addEventListener("click", async () => {
-  const payload = JSON.stringify({ progress }, null, 2);
+  const payload = JSON.stringify({ version: 6, progress }, null, 2);
   document.getElementById("jsonBox").value = payload;
   try {
     await navigator.clipboard.writeText(payload);
     showToast("已複製 JSON 到剪貼簿");
   } catch (e) {
-    showToast("已填入下方文字框，請手動複製");
+    showToast("已填入文字框，請手動複製");
   }
 });
 
@@ -1193,25 +1262,30 @@ document.getElementById("btnImportText").addEventListener("click", () => {
     Object.keys(incoming).forEach(word => {
       const inc = incoming[word];
       const cur = progress[word];
-      if (!cur) {
-        progress[word] = inc;
-        merged++;
-      } else {
+      if (!cur) { progress[word] = inc; merged++; }
+      else {
         const incTime = inc.lastReviewed ? new Date(inc.lastReviewed).getTime() : 0;
         const curTime = cur.lastReviewed ? new Date(cur.lastReviewed).getTime() : 0;
-        if (incTime >= curTime) {
-          progress[word] = { ...cur, ...inc };
-          merged++;
-        }
+        if (incTime >= curTime) { progress[word] = { ...cur, ...inc }; merged++; }
       }
     });
-    saveState();
+    saveState(true);
     renderCarousel(true);
     renderWordList();
     showToast(`合併完成，共更新 ${merged} 筆紀錄`);
   } catch (e) {
     showToast("JSON 格式錯誤，請檢查括號與引號");
   }
+});
+
+document.getElementById("btnResetAll").addEventListener("click", () => {
+  if (!confirm("確定要把所有單字進度重設歸零嗎？")) return;
+  const today = getTodayStr();
+  VOCAB_DATA.forEach(item => { progress[item.word] = defaultCardState(today); });
+  saveState(true);
+  renderCarousel(false);
+  renderWordList();
+  showToast("已重設全部進度");
 });
 
 loadState();
